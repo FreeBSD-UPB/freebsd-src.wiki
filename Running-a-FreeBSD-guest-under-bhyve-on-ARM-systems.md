@@ -1,6 +1,6 @@
 To run a FreeBSD guest under bhyve for ARM you will need both a FreeBSD host (can be a virtual machine) and a Linux or Windows machine (the FastModels emulator does not run under FreeBSD). It is recommended to not run the emulator inside a virtual machine since running a virtual machine (bhyve) under an emulator is highly demanding.
 
-The build process has two steps: cross-compiling the FreeBSD kernels and running the emulator
+The build process has two steps: cross-compiling the FreeBSD kernels and running the emulator.
 
 # Cross-compiling the FreeBSD guest and host kernels
 
