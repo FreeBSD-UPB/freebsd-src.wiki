@@ -38,6 +38,8 @@ The `network.sh` (automatically called by `run_bhyve.sh`), script on the emulate
 After the script has been set up, run `./run` to start the emulator and the FreeBSD guest. To run the guest, use the `/run_bhyve.sh` script. The script will also create a tap interface for virtio-net and a bridge with the IP address `10.0.4.86`.
 
 # Testing the VirtIO devices
+**Note:** The emulator may display multiple `cpu0 GICV_EOIR written but there is no active preemption levelCPU0 has pending interrupts` warning messages. This a known error.
+
 ### VirtIO net
 To test the VirtIO network device, run the `guest.sh` script inside the guest. The script will assign the IP address `10.0.4.87` to its `vtnet0` network device. You should now be able to ping the host's bridge interface using `ping 10.0.4.86`.
 
@@ -51,3 +53,7 @@ On the guest run `cu -l /dev/ttyV0.0` (the `ttyV0.0` pseudo-terminal is created 
 You should now be able to see messages sent from on console to the other.
 
 ### VirtIO block
+To test the VirtIO block device you can mount `/dev/vtbd0` and check the contents of the memory device. The VirtIO block device emulation will export the `blk_disk` file as a block device for the guest. For example, to read the `hello` file in the block device file, use:
+
+    # mount /dev/vtbd0 /mnt
+    # cat /mnt/hello
