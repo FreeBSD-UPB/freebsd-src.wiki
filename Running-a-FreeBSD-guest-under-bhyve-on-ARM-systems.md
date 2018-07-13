@@ -7,6 +7,7 @@ The build process has two steps: cross-compiling the FreeBSD kernels and running
 To cross-compile the FreeBSD host and guest kernels clone this repository and switch to the projects/bhyvearm repository:
 
     root@freebsd:# git clone https://github.com/FreeBSD-UPB/freebsd
+    root@freebsd:# cd freebsd
     root@freebsd:# git checkout projects/bhyvearm
 
 Here you can find the helper script `rebuild.sh`. It can be used to build everything (world, host and guest).
