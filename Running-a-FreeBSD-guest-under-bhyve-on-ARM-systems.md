@@ -12,7 +12,7 @@ To cross-compile the FreeBSD host and guest kernels clone this repository and sw
 
 Here you can find the helper script `rebuild.sh`. It can be used to build everything (world, host and guest).
 
-The kernels will be build with small filesystems built directly into the binary. The specification of these filesystems is placed in the external repository (at [https://github.com/FreeBSD-UPB/bhyvearm-utils](https://github.com/FreeBSD-UPB/bhyvearm-utils)). The `rebuild.sh` script expects this repository to be placed in the same directory as `freebsd`. The script can clone it for you if necessary. However, if you wish to clone it yourself, use the following command (the WORKDIR variable must point to the parent directory of the `freebsd` directory that contains the sources):
+The kernels will be build with small filesystems built directly into the binary. The specification of these filesystems is placed in an external repository (at [https://github.com/FreeBSD-UPB/bhyvearm-utils](https://github.com/FreeBSD-UPB/bhyvearm-utils)). The `rebuild.sh` script expects this repository to be placed in the same directory as `freebsd`. The script can clone it for you if necessary. However, if you wish to clone it yourself, use the following command (the WORKDIR variable must point to the parent directory of the `freebsd` directory that contains the sources):
 
     root@freebsd:# git clone https://github.com/FreeBSD-UPB/bhyvearm-utils ${WORKDIR}/bhyvearm-utils
 
