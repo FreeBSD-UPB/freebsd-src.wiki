@@ -33,6 +33,8 @@ As mentioned before, please also clone the `bhyvearm-utils` repository to your L
 **Note 2:** If you wish to connect the the emulated host using SSH, you will need to create a tap/bridge pair using the `add_bridge_64.sh` script included in the `FastModelPortfolio/ModelNetwork` directory with the default names (the `files/app.txt` configuration file specifies that the tap interface should be named `ARM<username>`; this in by the `run` script before starting the emulator using a `sed` script). You will also need to set an IP address on the bridge.
 The `network.sh` (automatically called by `run_bhyve.sh`), script on the emulated host assigns the address `10.0.4.42` to its interface, so assigning the `10.0.4.41` address to the bridge should work (you can use `ip address add 10.0.4.41 dev armbr0` for this).
 
+**Note 3:** The kernel image will be automatically copied by the `run` script at every run; however, the `linux-system-semi.axf` file must be manually copied (it does not change, so copying it just once should be enough). Please copy it to the `bhyvearm-utils/FastModels/files` directory (e.g., `scp <user>@<hostname>:${REMOTE_WORKDIR}/bhyvearm-utils/boot-wrapper/linux-system-semi.axf bhyvearm-utils/FastModels/files`).
+
 After the script has been set up, run `./run` to start the emulator and the FreeBSD guest. To run the guest, use the `/run_bhyve.sh` script. The script will also create a tap interface for virtio-net and a bridge with the IP address `10.0.4.86`.
 
 # Testing the VirtIO devices
