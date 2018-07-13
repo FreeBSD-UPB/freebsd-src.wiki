@@ -18,7 +18,7 @@ The kernels will be build with small filesystems built directly into the binary.
 
 **Important:** The repository will also have to be cloned on your Linux host in order to run the emulator.
 
-To build everything, simply run `freebsd/rebuild.sh -A`. The script will clone the bhyvearm-utils repository if required and create a clean cross-compiled build of everything - world, guest and host - in ${WORKDIR}/freebsd-obj. Almost no output will be displayed by the script; if you wish to check the status of the build, view the files {world,guest,host}.out, depending on the build stage. I recommend using `less +F <file>` in order to read the output of the build.
+To build everything, simply run `freebsd/rebuild.sh -A`. The script will clone the bhyvearm-utils repository if required and create a clean cross-compiled build of everything - world, guest and host - in ${WORKDIR}/freebsd-obj. Almost no output will be displayed by the script; if you wish to check the status of the build, view the files `{world,guest,host}.out`, depending on the build stage. You can use `less +F <file>` in order to read the output of the build.
 
 **Note:** The host's filesystem expects a public SSH key to exist, named `bhyvearm-utils/ramdisk/id_rsa_board.pub`. If you wish, you can create the SSH key, use `ssh-keygen -t rsa` and copy the public key to the aforementioned location. If the host build fails with a message saying the key is missing, run `rebuild -h` after copying the key.
 
