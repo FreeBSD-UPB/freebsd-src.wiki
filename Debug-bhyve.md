@@ -129,3 +129,27 @@ __je_bitmap_unset (bitmap=<optimized out>, binfo=<optimized out>, bit=<optimized
 
 The first line gives us an idea where it breaks: **Thread 1 "mevent" received signal SIGBUS, Bus error.**
 The rest of lines show us where the problem happens, in this particular case the problem is exactly at line **#6**.
+
+## DPRINTF and WPRINTF macros
+Some of bhyve(8) source files includes two macros **DPRINTF**(debug) and **WPRINTF**(warning), It is a good approach to add them on source files that you are working on as well as in points that it would help for debugging. Usually those source files has a int flag to enable or disable **DPRINTF**.
+
+_src: pci_nvme.c_
+
+```
+79 static int nvme_debug = 0;                                                      
+80 #define!DPRINTF(params) if (nvme_debug) printf params
+```
+
+Some examples of **DPRINTF** usage:
+_src: pci_nvme.c_
+
+```
+363 !·······DPRINTF(("%s\r\n", __func__));
+```
+
+OR
+
+```
+485 !·······!·······DPRINTF(("%s sq %u size %u gaddr %p cqid %u\r\n", __func__,     
+486 !·······!·······        qid, nsq->size, nsq->qbase, nsq->cqid));
+```
