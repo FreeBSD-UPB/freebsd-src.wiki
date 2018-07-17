@@ -41,13 +41,13 @@ DEBUG_FLAGS=-g
 ```
 [araujo@pipoca] /# cd /usr/src/
 [araujo@pipoca] /usr/src# make buildworld -j<N_CPU>
+[araujo@pipoca] /usr/src# make installworld
 ```
 
 **NOTE:** After we rebuild everything, sometimes we want rebuild parts of the code without clean everything and start from scratch, we can build only the difference.
 
 ```
 [araujo@pipoca] /usr/src# make buildworld -j<N_CPU> -DNO_CLEAN
-[araujo@pipoca] /usr/src# make installworld
 ```
 
 **NOTE:** Also for bhyve(8) you can build it without rebuild all world.
