@@ -64,6 +64,8 @@ DEBUG_FLAGS=-g
 [araujo@pipoca] /usr/src# make installkernel KERNCONF=GENERIC
 ```
 
+**NOTE:** Also for Kernel you can use the flag `-DNO_CLEAN` if you don't want to do a clean kernel build.
+
 ### mergemaster(8)
 The last step is merge the changes of some configuration files and scripts.
 
