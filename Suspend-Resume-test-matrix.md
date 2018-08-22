@@ -5,11 +5,11 @@
 | **virtio-net**     | TBD       | OK       | TBD            |
 | **virtio-blk**     | TBD       | TBD      | TBD            |
 | **virtio-scsi**    | TBD       | TBD      | TBD            |
-| **virtio-rnd**     | TBD       | TBD      | TBD            |
+| **virtio-rnd**     | NTBI       | NTBI      | NTBI            |
 | **virtio-console** | TBD       | TBD      | TBD            |
-| **ahci**           | TBD       | TBD      | TBD            |
+| **ahci**           | NTBI       | NTBI      | NTBI            |
 | **ahci-hd**        | TBD       | TBD      | TBD            |
-| **ahci-cd**        | TBD       | TBD      | TBD            |
+| **ahci-cd**        | NTBI       | NTBI      | NTBI            |
 | **e1000**          | TBD       | OK       | TBD            |
 | **uart**           | TBD       | TBD      | TBD            |
 | **lpc**            | TBD       | OK       | TBD            |
@@ -23,3 +23,5 @@
 **OK**: Test performed successfully.
 
 **NOK**: Test failed.
+
+**NTBI**: Not to be implemented.
