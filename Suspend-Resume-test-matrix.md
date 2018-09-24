@@ -12,7 +12,7 @@
 | **ahci-cd**        | NTBI       | NTBI      | NTBI            |
 | **e1000**          | TBD       | OK       | TBD            |
 | **uart**           | OK       | TBD      | TBD            |
-| **lpc**            | TBD       | OK       | TBD            |
+| **lpc**            | OK       | OK       | TBD            |
 | **fbuf**           | OK       | OK       | TBD            |
 | **xhci**           | OK       | OK       | TBD            |
 | **nvme**           | TBD       | TBD      | TBD            |
