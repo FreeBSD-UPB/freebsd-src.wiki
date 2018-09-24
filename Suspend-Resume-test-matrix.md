@@ -10,7 +10,7 @@
 | **ahci**           | NTBI       | NTBI      | NTBI            |
 | **ahci-hd**        | TBD       | TBD      | TBD            |
 | **ahci-cd**        | NTBI       | NTBI      | NTBI            |
-| **e1000**          | TBD       | OK       | TBD            |
+| **e1000**          | NOK       | OK       | TBD            |
 | **uart**           | OK       | TBD      | TBD            |
 | **lpc**            | OK       | OK       | TBD            |
 | **fbuf**           | OK       | OK       | TBD            |
