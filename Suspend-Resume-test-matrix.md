@@ -7,9 +7,9 @@
 | **virtio-scsi**    | TBD       | TBD      | TBD            |
 | **virtio-rnd**     | NTBI       | NTBI      | NTBI            |
 | **virtio-console** | TBD       | TBD      | TBD            |
-| **ahci**           | NTBI       | NTBI      | NTBI            |
+| **ahci**           | TBD       | TBD      | TBD            |
 | **ahci-hd**        | TBD       | TBD      | TBD            |
-| **ahci-cd**        | NTBI       | NTBI      | NTBI            |
+| **ahci-cd**        | TBD       | TBD      | TBD            |
 | **e1000**          | NOK       | OK       | TBD            |
 | **uart**           | OK       | TBD      | TBD            |
 | **lpc**            | OK       | OK       | TBD            |
