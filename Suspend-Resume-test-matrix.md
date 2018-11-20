@@ -12,7 +12,7 @@
 | **ahci-cd**        | TBD       | TBD      | TBD            |
 | **e1000**          | NOK       | OK       | TBD            |
 | **uart**           | OK        | TBD      | TBD            |
-| **lpc**            | OK        | OK       | TBD            |
+| **lpc**            | OK        | OK       | OK             |
 | **fbuf**           | OK        | OK       | OK             |
 | **xhci**           | OK        | OK       | OK             |
 | **nvme**           | TBD       | TBD      | TBD            |
