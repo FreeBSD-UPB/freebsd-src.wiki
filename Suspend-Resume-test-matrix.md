@@ -18,9 +18,9 @@
 | **nvme**           | TBD       | TBD      | TBD            |
 
 **Entries:**
-- **TBD**: Test to be done.\
-- **OK**: Test performed successfully.\
-- **NOK**: Test failed.\
+- **TBD**: Test to be done.
+- **OK**: Test performed successfully.
+- **NOK**: Test failed.
 - **NTBI**: Not to be implemented.
 
 **Note**: ahci is a synonym for ahci-hd \
