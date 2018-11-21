@@ -10,7 +10,7 @@
 | **ahci**           | OK        | OK       | OK             |
 | **ahci-hd**        | OK        | OK       | OK             |
 | **ahci-cd**        | TBD       | TBD      | TBD            |
-| **e1000**          | OK        | NOK      | TBD            |
+| **e1000**          | OK        | NOK      | NOK            |
 | **uart**           | OK        | TBD      | TBD            |
 | **lpc**            | OK        | OK       | OK             |
 | **fbuf**           | OK        | OK       | OK             |
