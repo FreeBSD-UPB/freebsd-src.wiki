@@ -188,7 +188,7 @@ You will see several lines followed by a **#** and a **number**, to go to that l
 (kgdb)
 ```
 
-Also you can list the frame as follow (ex.: we are listing the frame of line **#16**:
+Also you can list the frame as follow (ex.: we are listing the frame of line **#16**):
 
 ```
 (kgdb) bt
