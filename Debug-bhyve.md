@@ -156,3 +156,67 @@ OR
 485 !·······!·······DPRINTF(("%s sq %u size %u gaddr %p cqid %u\r\n", __func__,     
 486 !·······!·······        qid, nsq->size, nsq->qbase, nsq->cqid));
 ```
+
+## Debugging a Kernel panic
+First install devel/gdb
+
+```
+root# pkg install gdb
+```
+
+NOTE: Kernel must be compiled with debug symbols: **makeoptions 	DEBUG=-g**
+
+Now you can launch **kgdb** as follow:
+
+```
+root# kgdb /boot/kernel/kernel /var/crash/vmcore.0
+```
+
+If you have kernel.debug and all symbols necessary, you will be able to start the backtrace as follow:
+
+```
+(kgdb) bt
+```
+
+You will see several lines followed by a **#** and a **number**, to go to that line you can do as follow:
+
+```
+(kgdb) up 14
+#14 0xffffffff83b41760 in emulate_inout_port (vm=<optimized out>, vcpuid=<optimized out>, 
+    vmexit=<optimized out>, retu=<optimized out>) at /z/freebsd-upb/sys/amd64/vmm/vmm_ioport.c:125
+125		error = (*handler)(vm, vcpuid, vmexit->u.inout.in,
+(kgdb)
+```
+
+Also you can list the frame as follow (ex.: we are listing the frame of line **#16**:
+
+```
+(kgdb) bt
+...
+#14 0xffffffff83b41760 in emulate_inout_port (vm=<optimized out>, vcpuid=<optimized out>, 
+    vmexit=<optimized out>, retu=<optimized out>) at /z/freebsd-upb/sys/amd64/vmm/vmm_ioport.c:125
+#15 vm_handle_inout (vm=0xfffffe00b5c00000, vcpuid=0, vmexit=0xfffffe00b5c002c0, 
+    retu=0xfffffe00b5e225a7) at /z/freebsd-upb/sys/amd64/vmm/vmm_ioport.c:169
+#16 0xffffffff83b38272 in vm_run (vm=0xfffffe00b5c00000, vmrun=0xfffff802836b7a00)
+    at /z/freebsd-upb/sys/amd64/vmm/vmm.c:1830
+...
+(kgdb) list *0xffffffff83b38272
+0xffffffff83b38272 is in vm_run (/z/freebsd-upb/sys/amd64/vmm/vmm.c:1830).
+1825			case VM_EXITCODE_INST_EMUL:
+1826				error = vm_handle_inst_emul(vm, vcpuid, &retu);
+1827				break;
+1828			case VM_EXITCODE_INOUT:
+1829			case VM_EXITCODE_INOUT_STR:
+1830				error = vm_handle_inout(vm, vcpuid, vme, &retu);
+1831				break;
+1832			case VM_EXITCODE_MONITOR:
+1833			case VM_EXITCODE_MWAIT:
+1834			case VM_EXITCODE_VMINSN:
+(kgdb) 
+```
+
+For more information, here there are some additional resources:
+
+[FreeBSD Handbook - Kernel Debugging](https://www.freebsd.org/doc/en/books/developers-handbook/kerneldebug.html#kerneldebug-obtain)
+
+[Debugging the FreeBSD kernel for dummies - by syrinx@](https://people.freebsd.org/~syrinx/presentations/FreeBSD-debugging-draft.pdf)
