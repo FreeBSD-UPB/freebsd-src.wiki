@@ -2,19 +2,19 @@
 
 |**Device**          |**FreeBSD**|**Fedora**|**Windows 2016**|
 |--------------------|:---------:|:--------:|:--------------:|
-| **virtio-net**     | OK        | OK       | OK             |
-| **virtio-blk**     | OK        | TBD      | TBD            |
+| **virtio-net**     | TBD       | TBD      | TBD            |
+| **virtio-blk**     | TBD       | TBD      | TBD            |
 | **virtio-scsi**    | TBD       | TBD      | TBD            |
 | **virtio-rnd**     | NTBI      | NTBI     | NTBI           |
 | **virtio-console** | TBD       | TBD      | TBD            |
-| **ahci**           | OK        | OK       | OK             |
-| **ahci-hd**        | OK        | OK       | OK             |
+| **ahci**           | TBD       | TBD      | TBD            |
+| **ahci-hd**        | TBD       | TBD      | TBD            |
 | **ahci-cd**        | TBD       | TBD      | TBD            |
-| **e1000**          | OK        | NOK      | NOK            |
-| **uart**           | OK        | TBD      | TBD            |
-| **lpc**            | OK        | OK       | OK             |
-| **fbuf**           | OK        | OK       | OK             |
-| **xhci**           | OK        | OK       | OK             |
+| **e1000**          | TBD       | TBD      | TBD            |
+| **uart**           | TBD       | TBD      | TBD            |
+| **lpc**            | TBD       | TBD      | TBD            |
+| **fbuf**           | TBD       | TBD      | TBD            |
+| **xhci**           | TBD       | TBD      | TBD            |
 | **nvme**           | TBD       | TBD      | TBD            |
 
 **Entries:**
