@@ -24,6 +24,6 @@
 - **NTBI**: Not to be implemented.
 
 **Notes**:
-- ahci is a synonym for ahci-hd \
-- ahci-cd is a slight variation of ahci-hd that uses ATAPI \
+- ahci is a synonym for ahci-hd
+- ahci-cd is a slight variation of ahci-hd that uses ATAPI
 - ahci on FreeBSD may get stuck for a few seconds after restore
