@@ -2,26 +2,28 @@
 
 |**Device**          |**FreeBSD**|**Fedora**|**Windows 2016**|
 |--------------------|:---------:|:--------:|:--------------:|
-| **virtio-net**     | TBD       | TBD      | TBD            |
-| **virtio-blk**     | TBD       | TBD      | TBD            |
+| **virtio-net**     | OK        | TBD      | TBD            |
+| **virtio-blk**     | NOK       | NOK      | NOK            |
 | **virtio-scsi**    | TBD       | TBD      | TBD            |
 | **virtio-rnd**     | NTBI      | NTBI     | NTBI           |
 | **virtio-console** | TBD       | TBD      | TBD            |
-| **ahci**           | TBD       | TBD      | TBD            |
-| **ahci-hd**        | TBD       | TBD      | TBD            |
+| **ahci**           | OK        | TBD      | TBD            |
+| **ahci-hd**        | OK        | TBD      | TBD            |
 | **ahci-cd**        | TBD       | TBD      | TBD            |
-| **e1000**          | TBD       | TBD      | TBD            |
+| **e1000**          | OK        | TBD      | TBD            |
 | **uart**           | TBD       | TBD      | TBD            |
 | **lpc**            | TBD       | TBD      | TBD            |
-| **fbuf**           | TBD       | TBD      | TBD            |
+| **fbuf**           | OK        | TBD      | TBD            |
 | **xhci**           | TBD       | TBD      | TBD            |
 | **nvme**           | TBD       | TBD      | TBD            |
 
-**Entries:**
+**Entries:**:
 - **TBD**: Test to be done.
 - **OK**: Test performed successfully.
 - **NOK**: Test failed.
 - **NTBI**: Not to be implemented.
 
-**Note**: ahci is a synonym for ahci-hd \
-**Note**: ahci-cd is a slight variation of ahci-hd that uses ATAPI 
+**Notes**:
+- ahci is a synonym for ahci-hd \
+- ahci-cd is a slight variation of ahci-hd that uses ATAPI \
+- ahci on FreeBSD may get stuck for a few seconds after restore
