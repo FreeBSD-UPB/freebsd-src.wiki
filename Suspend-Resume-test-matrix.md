@@ -1,20 +1,22 @@
 # Here is a matrix of tests with different OS and bhyve(8) devices.
 
+Overall device debugging is underway. All devices interact strangely currently.
+
 |**Device**          |**FreeBSD**|**Fedora**|**Windows 2016**|
 |--------------------|:---------:|:--------:|:--------------:|
-| **virtio-net**     | OK        | TBD      | TBD            |
+| **virtio-net**     | OK        | OK       | TBD            |
 | **virtio-blk**     | NOK       | NOK      | NOK            |
 | **virtio-scsi**    | TBD       | TBD      | TBD            |
 | **virtio-rnd**     | NTBI      | NTBI     | NTBI           |
 | **virtio-console** | TBD       | TBD      | TBD            |
-| **ahci**           | OK        | TBD      | TBD            |
-| **ahci-hd**        | OK        | TBD      | TBD            |
+| **ahci**           | OK        | OK       | TBD            |
+| **ahci-hd**        | OK        | OK       | TBD            |
 | **ahci-cd**        | TBD       | TBD      | TBD            |
 | **e1000**          | OK        | TBD      | TBD            |
 | **uart**           | TBD       | TBD      | TBD            |
 | **lpc**            | TBD       | TBD      | TBD            |
-| **fbuf**           | OK        | TBD      | TBD            |
-| **xhci**           | TBD       | TBD      | TBD            |
+| **fbuf**           | OK        | OK       | TBD            |
+| **xhci**           | TBD       | OK       | TBD            |
 | **nvme**           | TBD       | TBD      | TBD            |
 
 **Entries:**:
