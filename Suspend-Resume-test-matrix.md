@@ -9,14 +9,14 @@ Overall device debugging is underway. All devices interact strangely currently.
 | **virtio-scsi**    | TBD       | TBD      | TBD            |
 | **virtio-rnd**     | NTBI      | NTBI     | NTBI           |
 | **virtio-console** | TBD       | TBD      | TBD            |
-| **ahci**           | OK        | OK       | TBD            |
-| **ahci-hd**        | OK        | OK       | TBD            |
+| **ahci**           | OK        | OK       | OK             |
+| **ahci-hd**        | OK        | OK       | OK             |
 | **ahci-cd**        | TBD       | TBD      | TBD            |
-| **e1000**          | OK        | NOK      | TBD            |
+| **e1000**          | OK        | NOK      | OK             |
 | **uart**           | TBD       | TBD      | TBD            |
 | **lpc**            | TBD       | TBD      | TBD            |
-| **fbuf**           | OK        | OK       | TBD            |
-| **xhci**           | TBD       | OK       | TBD            |
+| **fbuf**           | OK        | OK       | OK             |
+| **xhci**           | TBD       | OK       | OK             |
 | **nvme**           | TBD       | TBD      | TBD            |
 
 **Entries:**:
