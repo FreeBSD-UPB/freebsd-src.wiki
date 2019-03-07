@@ -4,7 +4,7 @@ Overall device debugging is underway. All devices interact strangely currently.
 
 |**Device**          |**FreeBSD**|**Fedora**|**Windows 2016**|
 |--------------------|:---------:|:--------:|:--------------:|
-| **virtio-net**     | OK        | OK       | TBD            |
+| **virtio-net**     | OK        | OK       | OK             |
 | **virtio-blk**     | NOK       | NOK      | NOK            |
 | **virtio-scsi**    | TBD       | TBD      | TBD            |
 | **virtio-rnd**     | NTBI      | NTBI     | NTBI           |
