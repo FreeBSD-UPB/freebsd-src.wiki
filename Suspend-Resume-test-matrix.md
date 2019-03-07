@@ -12,7 +12,7 @@ Overall device debugging is underway. All devices interact strangely currently.
 | **ahci**           | OK        | OK       | TBD            |
 | **ahci-hd**        | OK        | OK       | TBD            |
 | **ahci-cd**        | TBD       | TBD      | TBD            |
-| **e1000**          | OK        | TBD      | TBD            |
+| **e1000**          | OK        | NOK      | TBD            |
 | **uart**           | TBD       | TBD      | TBD            |
 | **lpc**            | TBD       | TBD      | TBD            |
 | **fbuf**           | OK        | OK       | TBD            |
@@ -29,3 +29,4 @@ Overall device debugging is underway. All devices interact strangely currently.
 - ahci is a synonym for ahci-hd
 - ahci-cd is a slight variation of ahci-hd that uses ATAPI
 - ahci on FreeBSD may get stuck for a few seconds after restore
+- Linux guests using ahci be frozen for a short while (30-60 seconds) when restored 
