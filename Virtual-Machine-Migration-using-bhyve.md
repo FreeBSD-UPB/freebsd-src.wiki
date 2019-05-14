@@ -5,7 +5,7 @@
 ```
 root@host # git clone https://github.com/FreeBSD-UPB/freebsd
 root@host # cd freebsd
-root@host # git checkout projects/bhyve_migration 
+root@host # git checkout projects/bhyve_warm_migration 
 ```
 ## Build and install world
 ```
