@@ -9,11 +9,20 @@ root@host # git checkout projects/bhyve_snapshot
 ```
 ## Build and install world
 ```
-root@host # make buildworld -j9
+root@host # make buildworld -DWITH_BHYVE_SNAPSHOT -j9
 root@host # make installworld -j9
 root@host # reboot
 ```
 ## Build and install kernel
+### Edit ```sys/amd64/conf/GENERIC```:
+```
+root@host # cat sys/amd64/conf/GENERIC | grep -B 2 -A 1 BHYVE_SNAPSHOT
+
+#bhyve
+options         BHYVE_SNAPSHOT
+
+```
+### Build kernel
 ```
 root@host # make buildkernel -j9
 root@host # make installkernel -j9
