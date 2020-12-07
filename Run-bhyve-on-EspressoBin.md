@@ -61,6 +61,8 @@ Secondly, we have to store the host's filesystem on a microSD card:
 3. Copy the **virtio.img** and **virtio_run.sh** files from the utils repository on the UFS partition
 4. Copy the guest **kernel** binary, in the same directory as previous files(3).
 
+On U-Boot, set some variables with the paths to the device tree and the loader file and a command which boots the host.
+
     setenv fdt_name 'boot/dtb/marvell/armada-3720-espressobin.dtb'
     setenv image_name 'boot/loader.efi'
     setenv bootcmd 'mmc dev 0; fatload mmc 0:1 $kernel_addr $image_name;fatload mmc 0:1 $fdt_addr $fdt_name; bootefi $kernel_addr $fdt_addr'
