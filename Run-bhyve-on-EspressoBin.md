@@ -6,10 +6,11 @@ config files and auxiliary files (e.g. Device Trees, kernel configs). The arm64 
     root@freebsd:~# cd demo
     root@freebsd:~/demo# git clone https://github.com/FreeBSD-UPB/freebsd
     root@freebsd:~/demo# cd freebsd/
-    root@freebsd:~/demo/freebsd# git checkout 16Nov2020
+    root@freebsd:~/demo/freebsd# git checkout projects/bhyvearm64-v29Dec2020
     root@freebsd:~/demo/freebsd# cd ..
     root@freebsd:~/demo# git clone https://github.com/FreeBSD-UPB/bhyvearm64-utils
     root@freebsd:~/demo# cd bhyvearm64-utils/
+    root@freebsd:~/demo/bhyvearm64-utils# git checkout projects/bhyvearm64-v29Dec2020
 
 To build the host, the **config/arm64/host.json** has to be updated:
 * kernconf should be **GENERIC**
@@ -27,12 +28,13 @@ To build the guest, the **config/arm64/guest_kernel.json** has to be updated:
 To cross-compile the FreeBSD world and host you have to load the **filemon** module and run the **build.sh** script with
 the **host.json** config file and **buildworld/buildkernel** build parameter.
 
-**Note:** The current **busdma** has an issue which does not see the root filesystem. To solve that, copy the **busdma_bounce**
-source code from the **bhyvearm64-utils** repository into the arm64's kernel.
+<!--- TODO **Note:** The current **busdma** has an issue which does not see the root filesystem. To solve that, copy the **busdma_bounce**
+source code from the **bhyvearm64-utils** repository into the arm64's kernel.--->
 
+    root@freebsd:~/demo/bhyvearm64-utils# cp freebsd/sys/arm64/conf/GENERIC ../freebsd/sys/arm64/conf/
     root@freebsd:~/demo/bhyvearm64-utils# kldload filemon
     root@freebsd:~/demo/bhyvearm64-utils# ./build.py --config config/arm64/host.json --build buildworld
-    root@freebsd:~/demo/bhyvearm64-utils# cp freebsd/sys/arm64/arm64/busdma_bounce.c ~/demo/freebsd/sys/arm64/arm64/
+    <!--- TODO root@freebsd:~/demo/bhyvearm64-utils# cp freebsd/sys/arm64/arm64/busdma_bounce.c ~/demo/freebsd/sys/arm64/arm64/--->
     root@freebsd:~/demo/bhyvearm64-utils# ./build.py --config config/arm64/host.json --build buildkernel
     root@freebsd:~/demo/bhyvearm64-utils# ./build.py --config config/arm64/host.json --build installworld
     root@freebsd:~/demo/bhyvearm64-utils# ./build.py --config config/arm64/host.json --build installkernel
