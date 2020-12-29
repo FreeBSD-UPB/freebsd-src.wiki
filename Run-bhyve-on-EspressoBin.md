@@ -30,11 +30,11 @@ the **host.json** config file and **buildworld/buildkernel** build parameter.
 
 <!--- TODO **Note:** The current **busdma** has an issue which does not see the root filesystem. To solve that, copy the **busdma_bounce**
 source code from the **bhyvearm64-utils** repository into the arm64's kernel.--->
+<!--- TODO root@freebsd:~/demo/bhyvearm64-utils# cp freebsd/sys/arm64/arm64/busdma_bounce.c ~/demo/freebsd/sys/arm64/arm64/--->
 
     root@freebsd:~/demo/bhyvearm64-utils# cp freebsd/sys/arm64/conf/GENERIC ../freebsd/sys/arm64/conf/
     root@freebsd:~/demo/bhyvearm64-utils# kldload filemon
     root@freebsd:~/demo/bhyvearm64-utils# ./build.py --config config/arm64/host.json --build buildworld
-    <!--- TODO root@freebsd:~/demo/bhyvearm64-utils# cp freebsd/sys/arm64/arm64/busdma_bounce.c ~/demo/freebsd/sys/arm64/arm64/--->
     root@freebsd:~/demo/bhyvearm64-utils# ./build.py --config config/arm64/host.json --build buildkernel
     root@freebsd:~/demo/bhyvearm64-utils# ./build.py --config config/arm64/host.json --build installworld
     root@freebsd:~/demo/bhyvearm64-utils# ./build.py --config config/arm64/host.json --build installkernel
