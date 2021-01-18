@@ -4,7 +4,7 @@ config files and auxiliary files (e.g. Device Trees, kernel configs). The arm64 
 
     root@freebsd:~# mkdir demo
     root@freebsd:~# cd demo
-    root@freebsd:~/demo# git clone https://github.com/FreeBSD-UPB/freebsd-src
+    root@freebsd:~/demo# git clone https://github.com/FreeBSD-UPB/freebsd-src freebsd
     root@freebsd:~/demo# cd freebsd/
     root@freebsd:~/demo/freebsd# git checkout projects/bhyvearm64-v11Jan2021
     root@freebsd:~/demo/freebsd# cd ..
