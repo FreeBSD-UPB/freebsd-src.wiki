@@ -6,12 +6,20 @@ root@host # git clone https://github.com/FreeBSD-UPB/freebsd-src
 root@host # cd freebsd
 ````
 ## Choose branch
-**NOTE:** Please choose the ```projects/bhyve_warm_migration``` branch for **warm migration**. 
+**NOTE:** Please choose the ```projects/bhyve_warm_migration``` branch for **warm migration**.
+
+**NOTE:** Please choose the ```projects/bhyve_live_migration``` branch for **live migration**.
 
 ### For Warm Migration
 ```
 root@host # git checkout projects/bhyve_warm_migration 
 ```
+
+### For Live Migration
+```
+root@host # git checkout projects/bhyve_live_migration 
+```
+
 
 ## Build and install world
 ```
@@ -65,6 +73,37 @@ root@source_host # bhyvectl --migrate=destination_host,24983 --vm=guest_vm
 ```
 
 On the source host, the virtual machine will be closed(destroyed). On the destination host, after the warm migration process is completed, the access to the migrated virtual machine will be granted and a console will start:
+```
+root@guest #
+```
+# Live Migration Usage
+## Run the virtual machine on the source host
+Run the previous created virtual machine using bhyve.
+```
+## start the virtual machine with wired memory flag
+root@source_host # bhyve -c 1 -m 1024M -S -H -A -P -s 0:0,hostbridge -s 1:0,lpc -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd -s 3:0,ahci,guest.img -l com1,stdio guest_vm 
+....
+root@guest #
+```
+
+## Start the virtual machine for (live) migration on the destination host
+
+In order to live migrate a virtual machine, it is necessarily to start an empty virtual machine on the destination system which will wait for connections from certain host on a certain port.
+To start the virtual machine for live migration on the destination host, the `-R <hostname_or_IP>,[<PORT>]` option shall be added to the bhyve command. The default port is 24983 (from "bhyve").
+
+```
+# start the virtual machine for live migration
+# note the -R <hostname_or_IP>,[<PORT>] option
+root@destination_host # bhyve -c 1 -m 1024M -H -A -P -s 0:0,hostbridge -s 1:0,lpc -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd -s 3:0,ahci,guest.img -l com1,stdio -R source_host,24983 guest_vm_dst
+```
+
+## Start the live migration process (from source host)
+
+```
+root@source_host # bhyvectl --migrate-live=destination_host,24983 --vm=guest_vm
+```
+
+On the source host, the virtual machine will be closed(destroyed). On the destination host, after the live migration process is completed, the access to the migrated virtual machine will be granted and a console will start (you will observe that the virtual machine is still accessible while the virtual machine still runs):
 ```
 root@guest #
 ```
