@@ -1,12 +1,10 @@
 To create a virtual machine use the following script, you need to
 create a guest.img file using the following command:
+
 `truncate -s 16G guest.img`
  
-Firstly, we need to create a virtual machine using vmrun.sh and to install
-guest OS in <guest.img> virtual file system
-In this script core's number is hardcodded to 2 (-c 2)
-and VM's RAM is limitted to 512M.
-We suppose that tap interface is tap0 (created using tap.sh script).
+Firstly, we need to create a virtual machine using vmrun.sh and to install guest OS in <guest.img> virtual file system
+In this script core's number is hardcodded to 2 (-c 2) and VM's RAM is limitted to 512M. We suppose that tap interface is tap0 (created using tap.sh script).
 
 create_vm.sh
 
@@ -62,28 +60,17 @@ run_vm.sh
 ```
 #!/bin/sh
 
-##
 # When using a virtual machine, first we need to load the kernel
 # module and then to run the virtual machine
-#
 
-##
 # The bus and devaddr can be found usbconfig(8), for example:
 # ugen1.2: <Ideazon Merc Stealth> at usbus, cfg=0 md=HOST spd=LOW (1.5
 # MBPS) pwr=ON (100mA)
 # here bus is 1 and devaddr is 2
-#
 
-##
 # The scripts throws stdout to log.stdout and stderr to log.stderr.
 # To monitor the files in real time use tail -f log.stdout for
 # example.
-#
-
-##
-# bhyve starts a vnc server, you need to connect with a vnc client to
-# port 5901
-#
 
 CRTSCRIPT=`readlink -f $0`
 BASEDIR=${CRTSCRIPT%/*}
@@ -120,6 +107,10 @@ kldload vmm
     -s 30,xhci,bus=1,devaddr=2 \
     $2 | tee log.stdout) 3>&1 1>&2 2>&3 | tee log.stderr
 ```
+
+Bhyve starts a vnc server, you need to connect with a vnc client to port 5901:
+
+`vncviewer <IP>:5901`
 
 To destroy a virtual machine use the following command:
 `bhyvectl --vm=vm_name --destroy`
