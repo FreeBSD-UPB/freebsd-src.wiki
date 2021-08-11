@@ -1,9 +1,9 @@
-To create a virtual machine use the following script, you need to
+To create a virtual machine use the following script (create_vm.sh), you need to
 create a guest.img file using the following command:
 
 `truncate -s 16G guest.img`
  
-Firstly, we need to create a virtual machine using vmrun.sh and to install guest OS in <guest.img> virtual file system
+Firstly, we need to create a virtual machine using create_vm.sh and to install guest OS in <guest.img> virtual file system
 In this script core's number is hardcodded to 2 (-c 2) and VM's RAM is limitted to 512M. We suppose that tap interface is tap0 (created using tap.sh script).
 
 create_vm.sh
@@ -104,7 +104,7 @@ kldload vmm
 
 Bhyve starts a vnc server, you need to connect with a vnc client to port 5901:
 
-`vncviewer <IP>:5901`
+`vncviewer <IP_OF_HOST_FREEBSD>:5901`
 
 To destroy a virtual machine use the following command:
 
