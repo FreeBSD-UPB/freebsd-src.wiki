@@ -1,31 +1,20 @@
--- to create a virtual machine use the following script, you need to
+To create a virtual machine use the following script, you need to
 create a guest.img file using the following command: `truncate -s 16G
 guest.img`
 
  
-
-========================== create_vm.sh ========================== 
-
- 
+Firstly, we need to create a virtual machine using vmrun.sh and to install
+guest OS in <guest.img> virtual file system
+In this script core's number is hardcodded to 2 (-c 2)
+and VM's RAM is limitted to 512M.
+We suppose that tap interface is tap0 (created using tap.sh script).
+```
+#create_vm.sh
 
 #!/bin/sh
 
- 
-
-##
-# Firstly, we need to create a virtual machine using vmrun.sh and to install
-# guest OS in <guest.img> virtual file system
-# In this script core's number is hardcodded to 2 (-c 2)
-# and VM's RAM is limitted to 512M.
-# We suppose that tap interface is tap0 (created using tap.sh script).
-#
-
- 
-
 CRTSCRIPT=`readlink -f $0`
 BASEDIR=${CRTSCRIPT%/*}
-
- 
 
 if [ $# -lt 3 ]
 then
@@ -33,12 +22,8 @@ then
     exit 1
 fi
 
- 
-
 kldload vmm
 ${BASEDIR}/tap.sh
-
- 
 
 bhyve \
     -A -H -P \
@@ -55,14 +40,7 @@ bhyve \
     -s 5,virtio-net,tap0  \
     -s 6,ahci-cd,"$2" \
         $3
-
- 
-
-========================== create_vm.sh ========================== 
-
- 
-
-
+```
 ========================== tap.sh ========================== 
 
  
