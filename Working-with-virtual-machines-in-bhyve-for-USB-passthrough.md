@@ -37,7 +37,7 @@ bhyve \
     -s 4,ahci-hd,"$1"  \
     -s 5,virtio-net,tap0  \
     -s 6,ahci-cd,"$2" \
-        $3
+    $3
 ```
 
 tap.sh
