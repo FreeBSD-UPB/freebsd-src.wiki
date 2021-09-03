@@ -1,10 +1,10 @@
 **NOTE:** The project is under development and may not be completed.
 # Setup - Clone, build, install
 
-## Clone project
+## Clone FreeBSD-UPB/freebsd-src project
 ```
-root@host # git clone https://github.com/FreeBSD-UPB/freebsd
-root@host # cd freebsd
+root@host # git clone https://github.com/FreeBSD-UPB/freebsd-src
+root@host # cd freebsd-src
 root@host # git checkout projects/bhyve_snapshot
 ```
 ## Build and install world
