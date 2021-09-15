@@ -8,6 +8,7 @@ In order to build the daemon openzfs repository is needed. For that use the foll
 root@freebsd:# git clone https://github.com/openzfs/zfs
 ```
 > **_NOTE:_** The path for the *zfs* repository it can be different from `/root`.
+
 > **_NOTE:_** There is no need for an actual install but if there are any problems you can use the following commands in trying to fix them
 > <pre>
 > root@freebsd:# cd zfs
