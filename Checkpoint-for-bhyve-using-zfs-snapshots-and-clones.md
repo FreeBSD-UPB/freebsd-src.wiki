@@ -20,9 +20,9 @@ After clone the *zfs* repository get the code from [TODO](#). You will see that 
 By default, *ZFS_PATH* is `/root/zfs`.
 
 In order to compile the daemon use the following commands:
-<pre>
-root@freebsd# make  # for using the default *ZFS_PATH*
-<pre>
+```
+root@freebsd# make  # for using the default value for ZFS_PATH
+```
 or
 ```
 root@freebsd# make ZFS_PATH=PATH_TO_ZFS_REPOSITORY  # for specifying a different path for the zfs repository
