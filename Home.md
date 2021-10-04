@@ -21,7 +21,7 @@
 <TODO - add description and links>
 
 ### `libvdsk`
-<TODO - add description and links>
+Library for working with various virtual disk formats. To be used by bhyve to support other popular formats such as QCOW2, VMDK or VDI instead of only raw files.
 
 ### Warm migration for bhyve
 <TODO - add description and links>
