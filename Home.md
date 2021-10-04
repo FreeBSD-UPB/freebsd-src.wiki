@@ -20,7 +20,7 @@
 ### Checkpoint functionality for bhyve using `libvdsk`
 <TODO - add description and links>
 
-### `libvdsk`
+### [`libvdsk`](https://github.com/FreeBSD-UPB/libvdsk)
 Library for working with various virtual disk formats. To be used by bhyve to support other popular formats such as QCOW2, VMDK or VDI instead of only raw files.
 
 ### Warm migration for bhyve
