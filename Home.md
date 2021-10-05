@@ -94,7 +94,13 @@ Library for working with various virtual disk formats. To be used by bhyve to su
 <TODO - add description and links>
 
 ### USB-passthrough for bhyve
-<TODO - add description and links>
+The project aims to implement the USB passthrough functionality for bhyve hypervisor. This feature allows directly assignment of a USB device to a virtual machine for exclusive use and it represents the more practical alternative of the PCI passthrough mechanism. PCI passthrough gives the entire host controller to a virtual machine, making it unavailable for other guests or even for the host system.
+
+At the moment, the USB device is visible in the virtual machine, but the communication with the guest is not yet possible.
+
+Links regarding the project:
+1. [git repository](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_usb_passthrough)
+2. [start a virtual machine with USB passthrough feature enabled](https://github.com/FreeBSD-UPB/freebsd-src/wiki/Working-with-virtual-machines-in-bhyve-for-USB-passthrough)
 
 ### FreeBSD as a compute node in OpenStack
 <TODO - add description and links>
