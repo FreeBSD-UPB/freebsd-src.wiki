@@ -22,16 +22,61 @@ Some useful links:
 4. [`Phabricator review`](https://reviews.freebsd.org/D26976)
 
 ###  Save/restore for multiple same-type devices for bhyve
-<TODO - add description and links>
+The feature provides a way to snapshot a guest that uses multiples devices of the same type(e.g. two or more disks, two network interfaces, etc.).
+Initially only the first device was considered during the suspend and restore processes.
+The solution also proposes a generic way to store devices of different types.
+
+Links regarding the project:
+1. [git repository](https://github.com/FreeBSD-UPB/freebsd-src/tree/project/bhyve_snapshot_multipledevs_rebase)
+2. [Phabricator](https://reviews.freebsd.org/D26387)
 
 ### JSON File format for the save/restore functionality in bhyve
-<TODO - add description and links>
+The project implements a way to save and restore a bhyve guest using JSON file format in order to provide a better way to present state
+information.
+In order to save buffer in the file while keeping it in text format, base64 encoding is used.
+While the current solution uses 3 files in order save and restore the state of the guest, the proposed solution uses only 2, one for the RAM 
+memory and one for the state of each device.
+
+A portion from a generated file after suspend can be seen below:
+```
+"device_params": [
+  {
+    "vcpus": [
+      {
+        "vcpus@0": [
+          {
+            "x2apic_state$uint32": 0,
+            "exitintinfo$uint64": "0",
+            "exc_vector$int32": 0,
+            "exc_errcode_valid$int32": 0,
+            "exc_errcode$uint32": 0,
+            "guest_xcr0$uint64": "7",
+            "exitinfo$b64": "FQAAAAAAAACWXQiB/////wCwHDsBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPYSsBAAAAAAAAAAAAwAAAAMAAAAAAAAAiYGAAwAAMcBdw2YuDx+EDwZIAAgBAAQAAAAAAAIAAAAtAAAALQAAAIADAAAAAAAAAAAAAAAAAAABAIkBAAAAAA==",
+            "nextrip$uint64": "ffffffff81085d96",
+            "tsc_offset$uint64": "15063e03a9f0"
+          }
+        ],
+```
+Links regarding the project:
+1. [git repository](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_snapshot_json)
+2. [Phabricator](https://reviews.freebsd.org/D29262)
 
 ### CAPSICUM integration for the save/restore functionality in bhyve
-<TODO - add description and links>
+The project applies the necessary changes in order to use bhyve save and restore processes while capsicum is enabled. 
+The provided changes are mainly focused on using [libcasper](https://www.freebsd.org/cgi/man.cgi?query=libcasper&apropos=0&sektion=3&manpath=FreeBSD+13.0-RELEASE&arch=default&format=html) in order to use sysctl after capsicum is enabled; another change is targeting the usage of openat system call instead of open system call. In order to use openat an initial file descriptor that contains all the state files needs to be provided so the project implements a way to use the path of the first disk as the containing directory for all the state files.
+
+Links regarding the project:
+1. [git repository](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_snapshot_capsicum)
+2. [Phabricator](https://reviews.freebsd.org/D30471)
 
 ### Checkpoint functionality for bhyve using ZFS snapshots
-<TODO - add description and links>
+In order to implement the checkpoint mechanism that bhyve is missing at the moment, the project provides a way to do it by using functionalities from `libzfs`.
+The project provides a way to checkpoint a bhyve guest by using *zfs checkpoint* and *zfs clones*; all the snapshots are organized in a tree internally such that both directions of restore are possible(the guest can be restored to a checkpoint that was created before or after the one that is currently in use).
+
+Links regarding the project:
+1. [git repository](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_checkpoint_libzfs)
+2. [step by step tutorial on how to install and use the solution](https://github.com/FreeBSD-UPB/freebsd-src/wiki/Checkpoint-for-bhyve-using-zfs-snapshots-and-clones)
+3. [demo video on how to use the solution](https://www.youtube.com/watch?v=FWyk1y460Dg)
 
 ### Checkpoint functionality for bhyve using `libvdsk`
 <TODO - add description and links>
