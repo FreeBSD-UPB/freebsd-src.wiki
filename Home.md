@@ -2,8 +2,24 @@
 
 ## Ongoing projects in the FreeBSD-UPB organization
 
-### bhyve on ARM
-<TODO - add description and links>
+### [`bhyve on ARM`](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyvearm64)
+This project implements the entire bhyve hypervisor for devices with ARMv8 processors.
+It is able to start FreeBSD and Linux guests (follow the `Run bhyve on EspressoBin`[3] wiki page and
+the review's description[4]). Some of the key features are VirtIO (block, device, network and console),
+bootrom (start a guest using a custom bootloader, instead of `bhyveload`) and the UART serial between
+the host and the guest.
+
+As a side note, this implementation works for the ARM devices with the third version of the
+Generic Interrupt Controller (GICv3).
+
+The utils repository[1] is a collection of files and scripts, used for compiling the host and the guest.
+At [3] you can find a demo on how the scripts are used.
+
+Some useful links:
+1. [`utils repository`](https://github.com/FreeBSD-UPB/bhyvearm64-utils)
+2. [`custon U-boot`](https://github.com/FreeBSD-UPB/u-boot)
+3. [`Run bhyve on EspressoBin`](https://github.com/FreeBSD-UPB/freebsd-src/wiki/Run-bhyve-on-EspressoBin)
+4. [`Phabricator review`](https://reviews.freebsd.org/D26976)
 
 ###  Save/restore for multiple same-type devices for bhyve
 <TODO - add description and links>
