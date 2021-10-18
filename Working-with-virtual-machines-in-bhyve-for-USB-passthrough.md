@@ -109,3 +109,12 @@ Bhyve starts a vnc server, you need to connect with a vnc client to port 5901:
 To destroy a virtual machine use the following command:
 
 `bhyvectl --vm=vm_name --destroy`
+
+---
+
+Notes!
+
+If the following error is thrown while running create_vm.sh for the first time:
+`Error opening bootrom "/usr/local/share/uefi-firmware/BHYVE_UEFI.fd": No such file or directory`
+then run the following command:
+`pkg install bhyve-firmware`
