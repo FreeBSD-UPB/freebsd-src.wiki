@@ -105,6 +105,12 @@ Links regarding the project:
 ### FreeBSD as a compute node in OpenStack
 <TODO - add description and links>
 
+### Snapshot support for NVMe devices in bhyve
+The virtual machine snapshot feature for bhyve - the FreeBSD hypervisor - should enable the users to quickly create a quick copy of a VM. This project allows NVMe (non-volatile memory express) compatible devices to take part in the snapshot process. NVMe is connected to PCI bus and it provides an alternative to the SCSI and the ATA standard for connecting and transmitting data between a host system and a target storage device.
+
+Quick links:
+1. [How to use snapshot functionality in bhyve](https://github.com/FreeBSD-UPB/freebsd-src/wiki/Save-and-Restore-a-virtual-machine-using-bhyve)
+2. [NVMe specification](https://nvmexpress.org/specifications/)
 
 ## Interesting links
 You may find interesting the following links:
