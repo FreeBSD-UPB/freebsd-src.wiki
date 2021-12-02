@@ -1,5 +1,29 @@
 # Welcome to the FreeBSD-UPB wiki page!
 
+## Table of contents
+- [Ongoing projects in the FreeBSD-UPB organization
+](#ongoing-projects-in-the-freebsd-upb-organization)
+  * [bhyve on ARM](#bhyve-on-ARM)
+    + [D26387](https://reviews.freebsd.org/D26387)
+  * [Save/restore for multiple same-type devices for bhyve](#saverestore-for-multiple-same-type-devices-for-bhyve)
+    + [D26387](https://reviews.freebsd.org/D26387)
+  * [JSON File format for the save/restore functionality in bhyve](#json-file-format-for-the-saverestore-functionality-in-bhyve)
+    + [D29262](https://reviews.freebsd.org/D29262)
+  * [CAPSICUM integration for the save/restore functionality in bhyve](#capsicum-integration-for-the-saverestore-functionality-in-bhyve)
+    + [D30471](https://reviews.freebsd.org/D30471)
+  * [Checkpoint functionality for bhyve using ZFS snapshots](#checkpoint-functionality-for-bhyve-using-zfs-snapshots)
+  * [Checkpoint functionality for bhyve using libvdsk](#checkpoint-functionality-for-bhyve-using-libvdsk)
+  * [Warm migration for bhyve](#warm-migration-for-bhyve)
+    + [D28270](https://reviews.freebsd.org/D28270)
+  * [Live migration for bhyve](#live-migration-for-bhyve)
+    + [D30954](https://reviews.freebsd.org/D30954)
+  * [AMD support for the save/restore functionality](#amd-support-for-the-saverestore-functionality)
+  * [USB-passthrough for bhyve](#usb-passthrough-for-bhyve)
+  * [FreeBSD as a compute node in OpenStack](#freebsd-as-a-compute-node-in-openstack)
+  * [Snapshot support for NVMe devices in bhyve](#snapshot-support-for-nvme-devices-in-bhyve)
+- [Interesting links](#interesting-links)
+
+
 ## Ongoing projects in the FreeBSD-UPB organization
 
 ### [`bhyve on ARM`](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyvearm64)
