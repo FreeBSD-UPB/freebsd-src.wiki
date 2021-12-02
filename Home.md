@@ -110,6 +110,15 @@ Library for working with various virtual disk formats. To be used by bhyve to su
 
 ### Warm migration for bhyve
 <TODO - add description and links>
+Virtual machine migration represents the process of moving a virtual machine from one host to another. There are three types of migration:
+* cold migration - shutdown the virtual machine on one host, start the virtual machine on the other host.
+  + all the services will be stopped.
+* warm migration - suspend the virtual machine on one host, transfer state to the other host, resume its state there.
+  + the guest's state is frozen, when restoring, all the processes will start from the same point they were frozen.
+  + it is based on the snapshot save/restore functionality.
+* live migration - move the virtual machine from one host to another while the virtual machine is still running.
+  + the guest is running while the virtual machine is moved.
+  + there is an usually smaller downtime (compared to warm migration) when the guest state is frozen.
 
 ### Live migration for bhyve
 <TODO - add description and links>
