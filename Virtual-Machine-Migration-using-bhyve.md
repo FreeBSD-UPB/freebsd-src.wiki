@@ -94,7 +94,7 @@ To start the virtual machine for live migration on the destination host, the `-R
 ```
 # start the virtual machine for live migration
 # note the -R <hostname_or_IP>,[<PORT>] option
-root@destination_host # bhyve -c 1 -m 1024M -H -A -P -s 0:0,hostbridge -s 1:0,lpc -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd -s 3:0,ahci,guest.img -l com1,stdio -R source_host,24983 guest_vm_dst
+root@destination_host # bhyve -c 1 -m 1024M -S -H -A -P -s 0:0,hostbridge -s 1:0,lpc -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd -s 3:0,ahci,guest.img -l com1,stdio -R source_host,24983 guest_vm_dst
 ```
 
 ## Start the live migration process (from source host)
