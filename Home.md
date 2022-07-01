@@ -103,7 +103,18 @@ Links regarding the project:
 3. [demo video on how to use the solution](https://www.youtube.com/watch?v=FWyk1y460Dg)
 
 ### Checkpoint functionality for bhyve using `libvdsk`
-<TODO - add description and links>
+The project proposes a checkpoint mechanism for bhyve using the `qcow2` disk format provided the by `livdsk` library.
+The implementation provides two types of checkpoint:
+#### 1. Internal
+
+The internal checkpoint uses the qcow2 disk format capability to store the snapshot information using new clusters inside the disk. On restore, in order to avoid copying all the clusters only the L1 table is copied.
+
+In order to create an internal checkpoint the following command needs to be used:
+```
+TODO
+```
+
+#### 2. external
 
 ### [`libvdsk`](https://github.com/FreeBSD-UPB/libvdsk)
 Library for working with various virtual disk formats. To be used by bhyve to support other popular formats such as QCOW2, VMDK or VDI instead of only raw files.
