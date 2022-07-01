@@ -111,10 +111,34 @@ The internal checkpoint uses the qcow2 disk format capability to store the snaps
 
 In order to create an internal checkpoint the following command needs to be used:
 ```
-TODO
+bhyvectl --checkpoint <checkpoint_file_name> --vm=<guest_name>
 ```
+The above command works only if the guest virtual machine is "alive" (powered on) because the checkpoint command is sent using an UNIX socket.
 
-#### 2. external
+In order to restore an internal checkpoint the following command can be used:
+```
+bhyve -c 1 -m 512M -H -A -P -s 0:0,hostbridge -s 1:0,lpc -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd -s 2:0,virtio-net,tap0 -s 3:0,ahci-hd,<qcow2_disk_name> -l com1,stdio -r <checkpoint_file_name> <guest_name> # (*)
+```
+Some of the parameters that can be seen above can be changed because they represent the guest configuration.
+
+#### 2. External
+
+The external checkpoint use the qcow2 base file and overlay file concepts. After a checkpoint creation finished successfully a new qcow2 file will be created based on the provided checkpoint file name and it will have as base the disk before the checkpoint creation was requested.
+
+In order to create an external checkpoint the following command can be used:
+```
+bhyvectl --ext-checkpoint <checkpoint_file_name> --vm=<guest_name>
+```
+The guest must be powered on for the command to work.
+If you want to restore a guest just used the resulted file in order to boot the virtual machine or you can use a command similar with `(*)` while specifying the resulted file if you want to have the state of the guest as well.
+
+Useful links:
+1. [libvdsk qcow2 internal/external checkpoint implementation branch](https://github.com/FreeBSD-UPB/libvdsk/tree/bhyve_checkpoint)
+When using this branch for build use the following command inside the libvdsk directory:
+```
+make clean && make -DWITH_BHYVE_SNAPSHOT && make install
+```
+2. [libvdsk/freebsd-src integration(for using the freebsd-src implementation for testing)](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_libvdsk_integration)
 
 ### [`libvdsk`](https://github.com/FreeBSD-UPB/libvdsk)
 Library for working with various virtual disk formats. To be used by bhyve to support other popular formats such as QCOW2, VMDK or VDI instead of only raw files.
