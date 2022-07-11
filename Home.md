@@ -41,7 +41,7 @@ At [3] you can find a demo on how the scripts are used.
 
 Some useful links:
 1. [`utils repository`](https://github.com/FreeBSD-UPB/bhyvearm64-utils)
-2. [`custon U-boot`](https://github.com/FreeBSD-UPB/u-boot)
+2. [`custom U-boot`](https://github.com/FreeBSD-UPB/u-boot)
 3. [`Run bhyve on EspressoBin`](https://github.com/FreeBSD-UPB/freebsd-src/wiki/Run-bhyve-on-EspressoBin)
 4. [`Phabricator review`](https://reviews.freebsd.org/D26976)
 
