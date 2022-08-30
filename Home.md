@@ -132,6 +132,9 @@ bhyvectl --ext-checkpoint <checkpoint_file_name> --vm=<guest_name>
 The guest must be powered on for the command to work.
 If you want to restore a guest just used the resulted file in order to boot the virtual machine or you can use a command similar with `(*)` while specifying the resulted file if you want to have the state of the guest as well.
 
+##### Recommendations
+Ahci disks should be used for starting the guest because the solution was tested using these type of disks.
+
 Useful links:
 1. [libvdsk qcow2 internal/external checkpoint implementation branch](https://github.com/FreeBSD-UPB/libvdsk/tree/bhyve_checkpoint)
 When using this branch for build use the following command inside the libvdsk directory:
