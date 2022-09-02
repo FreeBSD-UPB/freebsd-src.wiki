@@ -143,6 +143,8 @@ make clean && make -DWITH_BHYVE_SNAPSHOT && make install
 ```
 2. [libvdsk/freebsd-src integration(for using the freebsd-src implementation for testing)](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_libvdsk_integration)
 
+3. [more information](https://github.com/FreeBSD-UPB/freebsd-src/wiki/Checkpoint-for-bhyve-using-libvdsk)
+
 ### [`libvdsk`](https://github.com/FreeBSD-UPB/libvdsk)
 Library for working with various virtual disk formats. To be used by bhyve to support other popular formats such as QCOW2, VMDK or VDI instead of only raw files.
 
