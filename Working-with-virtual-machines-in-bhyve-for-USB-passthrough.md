@@ -1,3 +1,5 @@
+## Creating and running a virtual machine
+
 In order to create a virtual machine on the FreeBSD host using the bhyve hypervisor, firstly you need to create a guest.img file using the following command:
 ```
 truncate -s 16G guest.img
@@ -136,6 +138,7 @@ Notes!
 > then run the following command:
 > `pkg install bhyve-firmware`
 
+## USB keyboard VS USB storage device
 
 1. USB keyboard passthrough
 
