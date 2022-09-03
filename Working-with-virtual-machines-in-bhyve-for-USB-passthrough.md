@@ -164,7 +164,7 @@ Notes!
         <FREE>         -:-   205M -                                                 - -
       da0              0:114  15G MBR                                               - -
         <FREE>         -:-   993K -                                                 - -
-        **da0s1          0:115  15G linux-data                                        - -**
+        da0s1          0:115  15G linux-data                                        - -
       ```
       _da0s1_ is the disk assigned for my 15G storage device.
       * Mount the USB device in a desired location (for example, _/media/usb_:
@@ -172,3 +172,5 @@ Notes!
       mount -t msdosfs /dev/da0s1 /media/usb
       ```
       Then, you should be able to access the content of the USB device in the _/media/usb_ directory.
+
+> Note: The detaching mechanism of a USB device is not currently implemented. So, when powering off the guest machine, it is required to reboot the FreeBSD host in order to completely detach the USB device from the guest and to be able to reuse it again.
