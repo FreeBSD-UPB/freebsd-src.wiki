@@ -113,7 +113,7 @@ kldload vmm
 The scripts throws stdout logs to log.stdout file and stderr logs to log.stderr file. In order to monitor the files in real time, use:
 ```
 tail -f log.stdout
-```,
+```
 
 Bhyve starts a vnc server and you need to connect with a vnc client to port 5901, so you can connect to the virtual machine:
 
@@ -131,10 +131,14 @@ bhyvectl --vm=vm_name --destroy
 
 Notes!
 
-If the following error is thrown while running create_vm.sh for the first time:
-`Error opening bootrom "/usr/local/share/uefi-firmware/BHYVE_UEFI.fd": No such file or directory`
-then run the following command:
-`pkg install bhyve-firmware`
+> If the following error is thrown while running create_vm.sh for the first time:
+> `Error opening bootrom "/usr/local/share/uefi-firmware/BHYVE_UEFI.fd": No such file or directory`
+> then run the following command:
+> `pkg install bhyve-firmware`
 
 
-TODO: how to mount the usb device
+1. USB keyboard passthrough
+
+   When running a bhyve guest with passthrough of a USB keyboard, no other configurations are required once the virtual machine is started. You should be able to use the USB device directly: press the keys of the USB keyboard and follow the display in the console of the virtual machine.
+
+2. USB storage device passthrough
