@@ -146,6 +146,7 @@ bhyvectl --vm=<vm_name> --destroy
 2. USB storage device passthrough
 
    When attaching a USB stick to a guest machine, the device cannot be directly used inside the guest, **it has to be mounted**.
+   
    Example: Mounting a USB device inside a FreeBSD guest
       * Check the presence of the USB device:
       ```
