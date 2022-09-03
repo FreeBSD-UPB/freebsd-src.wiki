@@ -70,3 +70,11 @@ set different registers related to the state of this port (see [usb_pmapper.c#L1
    
    As stated before, the transfers from the xHCI emulator to the USB device are composed in the _pci_xhci_handle_transfer_ and they are sent to the physical device through the API defined in the [usp_pmapper.c#L922](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/usb_pmapper.c#L922), which uses the _libusb_ API to interact with the device. The same
 USB Port Mapper is utilized to receive the transfers from the USB device and to process them ([usb_pmapper.c#L167](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/usb_pmapper.c#L167)).
+
+## Further work
+
+## Resources
+* [eXtensible Host Controller Interface for Universal Serial Bus (xHCI)](chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/https://www.intel.com/content/dam/www/public/us/en/documents/technical-specifications/extensible-host-controler-interface-usb-xhci.pdf)
+* [USB Human Interface Devices](https://wiki.osdev.org/USB_Human_Interface_Devices)
+* [USB Device Information](https://docs.freebsd.org/en/books/arch-handbook/usb/#usb-dev)
+* [Host Controllers](https://docs.freebsd.org/en/books/arch-handbook/usb/#usb-hc)
