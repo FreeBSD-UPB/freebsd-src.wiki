@@ -31,6 +31,10 @@ make -j4
 make install
 ```
 
+## Starting a virtual machine in bhyve with USB passthrough
+Details about attaching a USB device to a virtual machine and booting the guest over bhyve can be found [here](https://github.com/FreeBSD-UPB/freebsd-src/wiki/Working-with-virtual-machines-in-bhyve-for-USB-passthrough).
+
+
 ## Implementation details
 
 The USB device passthrough implementation can be split in several components having different tasks:
