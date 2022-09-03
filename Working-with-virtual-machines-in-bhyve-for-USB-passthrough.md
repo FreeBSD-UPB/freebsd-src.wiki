@@ -1,10 +1,9 @@
-To create a virtual machine use the following script (create_vm.sh), you need to
-create a guest.img file using the following command:
+To create a virtual machine use the following script (create_vm.sh), you need to create a guest.img file using the following command:
 
-`truncate -s 16G guest.img`
- 
-Firstly, we need to create a virtual machine using create_vm.sh and to install guest OS in <guest.img> virtual file system
-In this script core's number is hardcodded to 2 (-c 2) and VM's RAM is limitted to 512M. We suppose that tap interface is tap0 (created using tap.sh script).
+```
+truncate -s 16G guest.img
+```
+Firstly, we need to create a virtual machine using the _create_vm.sh_ script and to install the guest OS in <guest.img> virtual file system.
 
 create_vm.sh
 
@@ -39,6 +38,7 @@ bhyve \
     -s 6,ahci-cd,"$2" \
     $3
 ```
+In this script core's number is hardcodded to 2 (-c 2) and VM's RAM is limitted to 512M. We suppose that tap interface is tap0 (created using _tap.sh_ script).
 
 tap.sh
 ```
