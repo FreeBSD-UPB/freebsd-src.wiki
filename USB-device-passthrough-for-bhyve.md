@@ -47,9 +47,9 @@ reboot
 ```
 
 The USB device passthrough implementation can be split in several components having different tasks:
-> 1. Parsing and recognizing the attached USB device
-> > * abc
-> 2. Discovery and initialization (enumeration process)
-> 3. Attachment to the VM and utilization
+1. Parsing and recognizing the attached USB device
+  * When attaching a device to a slot of the virtual machine (`-s 30,xhci,bus=1,devaddr=2`), the option is [parsed](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L3764) in the pci_xhci component and there a: 
+2. Discovery and initialization (enumeration process)
+3. Attachment to the VM and utilization
 
 
