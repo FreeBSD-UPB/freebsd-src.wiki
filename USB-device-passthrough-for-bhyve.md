@@ -39,7 +39,7 @@ Details about attaching a USB device to a virtual machine and booting the guest 
 
 As previously stated, the implementation of the feature is located in bhyve directory. The file [pci_xhci.c](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c) contains the main changes for shaping the USB device passthrough functionality. It uses the USB Port Mapper located in [usb_pmapper.c](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/usb_pmapper.c) to map the USB device to the ports of the virtual machine. The USB Port Mapper uses the API from the _libusb_ library to directly interface with the USB device.
 
-The source code for the _libusb_ library can be found at path freebsd-src/lib/libusb/ ([freebsd-src](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_usb_passthrough)/[lib](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_usb_passthrough/lib)/libusb/). When changing this component (for adding prints, for example), we should build the world:
+The source code for the _libusb_ library can be found at path [freebsd-src](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_usb_passthrough)/[lib](https://github.com/FreeBSD-UPB/freebsd-src/tree/projects/bhyve_usb_passthrough/lib)/libusb/. When changing this component (for adding prints, for example), we should build the world:
 ```
 make buildworld -DNO_CLEAN -j4
 make installworld
@@ -47,8 +47,9 @@ reboot
 ```
 
 The USB device passthrough implementation can be split in several components having different tasks:
-1. Parsing and recognizing the attached USB device
-2. Discovery and initialization (enumeration process)
-3. Attachment to the VM and utilization
+> 1. Parsing and recognizing the attached USB device
+> > * abc
+> 2. Discovery and initialization (enumeration process)
+> 3. Attachment to the VM and utilization
 
 
