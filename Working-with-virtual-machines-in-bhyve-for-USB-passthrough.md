@@ -69,7 +69,7 @@ ugen0.1: <Intel UHCI root HUB> at usbus0, cfg=0 md=HOST spd=FULL (12Mbps) pwr=SA
 ugen1.1: <Intel UHCI root HUB> at usbus1, cfg=0 md=HOST spd=FULL (12Mbps) pwr=SAVE (0mA)
 ugen3.2: <ALCOR Intenso Rainbow Line> at usbus3, cfg=0 md=HOST spd=HIGH (480Mbps) pwr=ON (200mA)
 ```
-Considering "ALCOR Intenso Rainbow Line" as the USB device that we want to attach, we shoudl retain the bus and address numbers. As the device is identified through `ugen3.2`, the bus number is 3 and the device address is 2. These two numbers need to be specified to the bhyve command when starting again the virtual machine. In the _run_vm.sh_ script, the line `-s 30,xhci,bus=1,devaddr=2` indicates that we want to attach the USB devices identified though the bus number 3 and device address 2 to the slot 30 of the virtual machine. The _xhci_ parameter specifies that we want to use the emulation of the xHCI controller.
+Considering "ALCOR Intenso Rainbow Line" as the USB device that we want to attach, we should save the bus and address numbers. As the device is identified through `ugen3.2`, the bus number is 3 and the device address is 2. These two numbers need to be specified to the bhyve command when starting again the virtual machine. In the _run_vm.sh_ script, the line `-s 30,xhci,bus=1,devaddr=2` indicates that we want to attach the USB devices identified though the bus number 3 and device address 2 to the slot 30 of the virtual machine. The _xhci_ parameter specifies that we want to use the emulation of the xHCI controller.
 
 _run_vm.sh_
 ```
@@ -110,15 +110,22 @@ kldload vmm
     -s 30,xhci,bus=1,devaddr=2 \
     $2 | tee log.stdout) 3>&1 1>&2 2>&3 | tee log.stderr
 ```
-The scripts throws stdout to log.stdout and stderr to log.stderr. To monitor the files in real time use tail -f log.stdout for example.
+The scripts throws stdout logs to log.stdout file and stderr logs to log.stderr file. In order to monitor the files in real time, use:
+```
+tail -f log.stdout
+```,
 
-Bhyve starts a vnc server, you need to connect with a vnc client to port 5901:
+Bhyve starts a vnc server and you need to connect with a vnc client to port 5901, so you can connect to the virtual machine:
 
-`vncviewer <IP_OF_HOST_FREEBSD>:5901`
+```
+vncviewer <IP_OF_HOST_FREEBSD>:5901
+```
 
 To destroy a virtual machine use the following command:
 
-`bhyvectl --vm=vm_name --destroy`
+```
+bhyvectl --vm=vm_name --destroy
+```
 
 ---
 
