@@ -71,7 +71,7 @@ ugen0.1: <Intel UHCI root HUB> at usbus0, cfg=0 md=HOST spd=FULL (12Mbps) pwr=SA
 ugen1.1: <Intel UHCI root HUB> at usbus1, cfg=0 md=HOST spd=FULL (12Mbps) pwr=SAVE (0mA)
 ugen3.2: <ALCOR Intenso Rainbow Line> at usbus3, cfg=0 md=HOST spd=HIGH (480Mbps) pwr=ON (200mA)
 ```
-Considering "ALCOR Intenso Rainbow Line" as the USB device that we want to attach, we should save the bus and address numbers. As the device is identified through `ugen3.2`, the bus number is 3 and the device address is 2. These two numbers need to be specified to the bhyve command when starting again the virtual machine. In the _run_vm.sh_ script, the line `-s 30,xhci,bus=1,devaddr=2` indicates that we want to attach the USB devices identified though the bus number 3 and device address 2 to the slot 30 of the virtual machine. The _xhci_ parameter specifies that we want to use the emulation of the xHCI controller.
+Considering "ALCOR Intenso Rainbow Line" as the USB device that we want to attach to the guest, we should save the bus and address numbers. As the device is identified through `ugen3.2`, the bus number is 3 and the device address is 2. These two numbers need to be specified to the bhyve command when starting again the virtual machine. In the _run_vm.sh_ script, the line `-s 30,xhci,bus=1,devaddr=2` indicates that we want to attach the USB devices identified though the bus number 3 and device address 2 to the slot 30 of the virtual machine. The _xhci_ parameter specifies that we want to use the emulation of the xHCI controller.
 
 _run_vm.sh_
 ```
