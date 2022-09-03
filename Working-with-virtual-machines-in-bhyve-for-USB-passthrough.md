@@ -2,7 +2,9 @@ In order to create a virtual machine on the FreeBSD host using the bhyve hypervi
 ```
 truncate -s 16G guest.img
 ```
-Then, you need to create a virtual machine using the _create_vm.sh_ script and to install the guest OS in <guest.img> virtual file system.
+Then, you need to download the iso file with the desired guest OS (FreeBSD or Linux) and to rename it into `disk.iso`.
+
+To create the virtual machine, use the _create_vm.sh_ script in order to install the guest OS in <guest.img> virtual file system.
 
 _create_vm.sh_
 
@@ -37,10 +39,13 @@ bhyve \
     -s 6,ahci-cd,"$2" \
     $3
 ```
-In this script core's number is hardcodded to 2 (`-c 2`) and VM's RAM memory is limitted to 1G (`-m 1G`).
-We suppose that tap interface is tap0, created using _tap.sh_ script.
+Create the virtual machine having the name "vm0":
+```
+./create_vm.sh guest.img disk.iso vm0
+```
+In this script core's number is hardcoded to 2 (`-c 2`) and VM's RAM memory is limited to 1G (`-m 1G`). When using a virtual machine, first we need to load the kernel module (`kldload vmm`) and then to run the virtual machine. We suppose that tap interface is tap0, created using _tap.sh_ script.
 
-tap.sh
+_tap.sh_
 ```
 #!/bin/sh
 
@@ -53,8 +58,6 @@ ifconfig bridge0 create
 ifconfig bridge0 addm re0 addm tap0
 ifconfig bridge0 up
 ```
-
-When using a virtual machine, first we need to load the kernel module and then to run the virtual machine.
 
 The bus and devaddr can be found usbconfig(8), for example: ugen1.2: <Ideazon Merc Stealth> at usbus, cfg=0 md=HOST spd=LOW (1.5 MBPS) pwr=ON (100mA); here bus is 1 and devaddr is 2.
 
