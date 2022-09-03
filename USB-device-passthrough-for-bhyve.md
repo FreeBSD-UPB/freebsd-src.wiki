@@ -37,6 +37,8 @@ Details about attaching a USB device to a virtual machine and booting the guest 
 
 ## Implementation details
 
+As previously stated, the implementation of the feature is located in bhyve directory. The file [pci_xhci.c](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c) contains the main changes for shaping the USB device passthrough functionality. It uses the USB Port Mapper located in [usb_pmapper.c](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/usb_pmapper.c) to map the USB device to the ports of the virtual machine. The USB Port Mapper uses the API from the _libusb_ library to directly interface with the USB device.
+
 The USB device passthrough implementation can be split in several components having different tasks:
 1. Parsing and recognizing the attached USB device
 2. Discovery and initialization (enumeration process)
