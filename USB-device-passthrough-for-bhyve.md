@@ -72,6 +72,11 @@ set different registers related to the state of this port (see [usb_pmapper.c#L1
 USB Port Mapper is utilized to receive the transfers from the USB device and to process them ([usb_pmapper.c#L167](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/usb_pmapper.c#L167)).
 
 ## Further work
+* Detach mechanism
+As described in [Working with virtual machines in bhyve for USB passthrough](https://github.com/FreeBSD-UPB/freebsd-src/wiki/Working-with-virtual-machines-in-bhyve-for-USB-passthrough), the detach mechanism is not implemented at the moment. When powering off the guest machine, it is required to reboot the FreeBSD host in order to completely detach the USB device from the guest and to be able to use it again.
+* Recover tablet functionality
+USB tablet implementation is common with the USB device passthrough mechanism, and the USB mouse functionality may have some issues resulted from the development process.
+* USB passthrough for multiple devices at the same time
 
 ## Resources
 * [eXtensible Host Controller Interface for Universal Serial Bus (xHCI)](chrome-extension://efaidnbmnnnibpcajpcglclefindmkaj/https://www.intel.com/content/dam/www/public/us/en/documents/technical-specifications/extensible-host-controler-interface-usb-xhci.pdf)
