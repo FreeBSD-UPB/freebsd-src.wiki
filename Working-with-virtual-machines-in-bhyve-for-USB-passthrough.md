@@ -6,7 +6,7 @@ truncate -s 16G guest.img
 ```
 Then, you need to download the iso file with the desired guest OS (FreeBSD or Linux) and to rename it into `disk.iso`.
 
-To create the virtual machine, use the _create_vm.sh_ script in order to install the guest OS in <guest.img> virtual file system.
+To create the virtual machine, use the _create_vm.sh_ script in order to install the guest OS in the <guest.img> virtual file system.
 
 _create_vm.sh_
 
