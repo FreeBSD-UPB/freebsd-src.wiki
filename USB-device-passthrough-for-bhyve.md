@@ -46,7 +46,8 @@ make installworld
 reboot
 ```
 
-The USB device passthrough implementation can be split in several components having different tasks:
+The USB device passthrough implementation can be split in several stages:
+
 1. Parsing and recognizing the attached USB device
    When attaching a device to a slot of the virtual machine (`-s 30,xhci,bus=1,devaddr=2`), as described in the previous section, the slot option is parsed in the pci_xhci component (see [pci_xhci.c#L3764](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L3764)).
 
@@ -60,8 +61,7 @@ set different registers related to the state of this port (see [usb_pmapper.c#L1
 
    The attachment of the USB device to the virtual machine is complete when the guest offers an address to the USB device in order to identify it and the ports of the USB device are mapped to the virtual ports of the guest (see [pci_xhci.c#L1459](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L1459).
 
-   > Note: the implementation for the USB tablet is separated through the flag _tablet_ set in the _pci_xhci_softc_ structure in the begging phase of parsing the slot option.
+   > Note: the implementation for the USB tablet is separated through the flag _tablet_ set in the _pci_xhci_softc_ structure in the beginning phase of parsing the slot option.
 
 4. Utilization (reading from / writing to the USB device)
-
-
+   
