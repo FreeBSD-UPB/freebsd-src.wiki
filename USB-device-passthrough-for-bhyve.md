@@ -62,7 +62,7 @@ set different registers related to the state of this port (see [usb_pmapper.c#L1
    
    The USB device and the xHCI emulator execute an exchange of messages in the form of control transfers in order to obtain information about the device and to configure it. The messages are encapsulated in the form of a _usb_xfer_ and they have different sizes and format based on the transfer type (see [pci_xhci.c#L1057](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L1057)). The _pci_xhci_handle_transfer_ ([pci_xhci.c#L2330](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L2330)) function manages all transfer types and compose the _xfer_block_ accordingly.
 
-   The attachment of the USB device to the virtual machine is complete when the guest offers an address to the USB device in order to identify it and the ports of the USB device are mapped to the virtual ports of the guest (see [pci_xhci.c#L1459](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L1459).
+   The attachment of the USB device to the virtual machine is complete when the guest offers an address to the USB device in order to identify it and the ports of the USB device are mapped to the virtual ports of the guest (see [pci_xhci.c#L1459](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L1459)).
 
    > Note: the implementation for the USB tablet is separated through the flag _tablet_ set in the _pci_xhci_softc_ structure in the beginning phase of parsing the slot option.
 
