@@ -58,14 +58,20 @@ ifconfig bridge0 create
 ifconfig bridge0 addm re0 addm tap0
 ifconfig bridge0 up
 ```
+After creating the guest virtual machine, you can start it and specify the USB device to be attached to it.
 
-The bus and devaddr can be found usbconfig(8), for example: ugen1.2: <Ideazon Merc Stealth> at usbus, cfg=0 md=HOST spd=LOW (1.5 MBPS) pwr=ON (100mA); here bus is 1 and devaddr is 2.
+On the FreeBSD host, list the available USB devices and save the information about the desired USB device:
+```
+# usbconfig 
+ugen2.1: <Intel UHCI root HUB> at usbus2, cfg=0 md=HOST spd=FULL (12Mbps) pwr=SAVE (0mA)
+ugen3.1: <Intel EHCI root HUB> at usbus3, cfg=0 md=HOST spd=HIGH (480Mbps) pwr=SAVE (0mA)
+ugen0.1: <Intel UHCI root HUB> at usbus0, cfg=0 md=HOST spd=FULL (12Mbps) pwr=SAVE (0mA)
+ugen1.1: <Intel UHCI root HUB> at usbus1, cfg=0 md=HOST spd=FULL (12Mbps) pwr=SAVE (0mA)
+ugen3.2: <ALCOR Intenso Rainbow Line> at usbus3, cfg=0 md=HOST spd=HIGH (480Mbps) pwr=ON (200mA)
+```
+Considering "ALCOR Intenso Rainbow Line" as the USB device that we want to attach, we shoudl retain the bus and address numbers. As the device is identified through `ugen3.2`, the bus number is 3 and the device address is 2. These two numbers need to be specified to the bhyve command when starting again the virtual machine. In the _run_vm.sh_ script, the line `-s 30,xhci,bus=1,devaddr=2` indicates that we want to attach the USB devices identified though the bus number 3 and device address 2 to the slot 30 of the virtual machine. The _xhci_ parameter specifies that we want to use the emulation of the xHCI controller.
 
-The scripts throws stdout to log.stdout and stderr to log.stderr. To monitor the files in real time use tail -f log.stdout for example.
-
-To start a vm use the following script:
-
-run_vm.sh
+_run_vm.sh_
 ```
 #!/bin/sh
 
@@ -104,6 +110,7 @@ kldload vmm
     -s 30,xhci,bus=1,devaddr=2 \
     $2 | tee log.stdout) 3>&1 1>&2 2>&3 | tee log.stderr
 ```
+The scripts throws stdout to log.stdout and stderr to log.stderr. To monitor the files in real time use tail -f log.stdout for example.
 
 Bhyve starts a vnc server, you need to connect with a vnc client to port 5901:
 
