@@ -11,4 +11,16 @@ cd freebsd-src/usr.sbin/bhyve/
 In order to build the entire project, follow the steps:
 ```
 make cleanworld
+make buildworld
+make buildkernel
+make installkernel
+shutdown now
+make installworld
+```
+When changing only the content of the usr.sbin/bhyve/ directory, you should only build this component:
+```
+cd usr.sbin/bhyve/
+make clean
+make -j4
+make install
 ```
