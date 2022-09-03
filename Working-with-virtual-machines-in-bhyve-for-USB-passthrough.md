@@ -1,6 +1,6 @@
 ## Creating and running a virtual machine
 
-In order to create a virtual machine on the FreeBSD host using the bhyve hypervisor, firstly you need to create a guest.img file using the following command:
+In order to create a virtual machine on the FreeBSD host using the bhyve hypervisor, first you need to create a guest.img file using the following command:
 ```
 truncate -s 16G guest.img
 ```
