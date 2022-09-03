@@ -118,3 +118,6 @@ If the following error is thrown while running create_vm.sh for the first time:
 `Error opening bootrom "/usr/local/share/uefi-firmware/BHYVE_UEFI.fd": No such file or directory`
 then run the following command:
 `pkg install bhyve-firmware`
+
+
+TODO: how to mount the usb device
