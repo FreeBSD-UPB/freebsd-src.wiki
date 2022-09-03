@@ -8,3 +8,7 @@ The implementation is mainly located in bhyve directory:
 ```
 cd freebsd-src/usr.sbin/bhyve/
 ```
+In order to build the entire project, follow the steps:
+```
+make cleanworld
+```
