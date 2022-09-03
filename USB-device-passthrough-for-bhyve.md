@@ -48,8 +48,12 @@ reboot
 
 The USB device passthrough implementation can be split in several components having different tasks:
 1. Parsing and recognizing the attached USB device
-  * When attaching a device to a slot of the virtual machine (`-s 30,xhci,bus=1,devaddr=2`), as described in the previous section, the slot option is parsed in the pci_xhci component (see [here](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L3764)) in order to confirm that the specified bus and device address numbers belong to the current virtual machine.
+  * When attaching a device to a slot of the virtual machine (`-s 30,xhci,bus=1,devaddr=2`), as described in the previous section, the slot option is parsed in the pci_xhci component (see [here](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L3764)).
+
 2. Discovery and initialization (enumeration process)
+ * In order to initialize the USB device, the xHCI emulator needs to effectuate the enumeration process.  The xHCI then executes an internal scan to discover the attached devices and to compare these to the ones specified in the start command of the virtual
+machine. The xHCI shall determine the port that generated the attachment event and
+set different registers related to the state of this port (see [here](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/usb_pmapper.c#L1273)), 
 3. Attachment to the VM and utilization
 
 
