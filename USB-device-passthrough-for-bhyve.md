@@ -50,7 +50,7 @@ The USB device passthrough implementation can be split in several stages:
 
 1. Parsing and recognizing the attached USB device
    
-   When attaching a device to a slot of the virtual machine (`-s 30,xhci,bus=1,devaddr=2`), as described in the previous section, the slot option is parsed in the pci_xhci component (see [pci_xhci.c#L3764](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L3764)).
+   When attaching a device to a slot of the virtual machine (`-s 30,xhci,bus=1,devaddr=2`), as described in the previous section, the slot option is parsed by the pci_xhci component (see [pci_xhci.c#L3764](https://github.com/FreeBSD-UPB/freebsd-src/blob/projects/bhyve_usb_passthrough/usr.sbin/bhyve/pci_xhci.c#L3764)).
 
 2. Discovery and initialization (enumeration process)
    
