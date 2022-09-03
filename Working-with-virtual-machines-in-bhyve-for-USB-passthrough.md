@@ -126,7 +126,7 @@ vncviewer <IP_OF_HOST_FREEBSD>:5901
 To destroy a virtual machine use the following command:
 
 ```
-bhyvectl --vm=vm_name --destroy
+bhyvectl --vm=<vm_name> --destroy
 ```
 
 ---
@@ -145,3 +145,30 @@ Notes!
    When running a bhyve guest with passthrough of a USB keyboard, no other configurations are required once the virtual machine is started. You should be able to use the USB device directly: press the keys of the USB keyboard and follow the display in the console of the virtual machine.
 
 2. USB storage device passthrough
+
+   When attaching a USB stick to a guest machine, the device cannot be directly used inside the guest, **it has to be mounted**.
+   Example: Mounting a USB device inside a FreeBSD guest
+      * Check the presence of the USB device:
+      ```
+      usbconfig
+      ```
+      * Use _lsblk_ command to identify the disk that has been assigned for the USB device by the guest:
+      ```
+      # lsblk
+      DEVICE         MAJ:MIN SIZE TYPE                                          LABEL MOUNT
+      ada0             0:97   16G GPT                                               - -
+        <FREE>         -:-    12K -                                                 - -
+        ada0p1         0:98  260M efi                                               - /boot/efi
+        ada0p2         0:99   15G freebsd-ufs                                       - /
+        ada0p3         0:100 819M freebsd-swap                                      - SWAP
+        <FREE>         -:-   205M -                                                 - -
+      da0              0:114  15G MBR                                               - -
+        <FREE>         -:-   993K -                                                 - -
+        **da0s1          0:115  15G linux-data                                        - -**
+      ```
+      _da0s1_ is the disk assigned for my 15G storage device.
+      * Mount the USB device in a desired location (for example, _/media/usb_:
+      ```
+      mount -t msdosfs /dev/da0s1 /media/usb
+      ```
+      Then, you should be able to access the content of the USB device in the _/media/usb_ directory.
