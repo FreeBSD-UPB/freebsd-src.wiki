@@ -1,4 +1,4 @@
-### General
+## General
 The USB device passthrough feature implementation can be found in [freebsd-src](https://github.com/FreeBSD-UPB/freebsd-src) repo, the bhyve_usb_passthrough branch:
 ```
 git clone https://github.com/FreeBSD-UPB/freebsd-src.git
@@ -31,5 +31,11 @@ make -j4
 make install
 ```
 
-### Implementation details
+## Implementation details
+
+The USB device passthrough implementation can be split in several components having different tasks:
+1. Parsing and recognizing the attached USB device
+2. Discovery and initialization (enumeration process)
+3. Attachment to the VM and utilization
+
 
