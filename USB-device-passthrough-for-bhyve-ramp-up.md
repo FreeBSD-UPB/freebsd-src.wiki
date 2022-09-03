@@ -4,10 +4,6 @@ git clone https://github.com/FreeBSD-UPB/freebsd-src.git
 cd freebsd-src
 git checkout projects/bhyve_usb_passthrough
 ```
-The implementation is mainly located in bhyve directory:
-```
-cd freebsd-src/usr.sbin/bhyve/
-```
 In order to build the entire project, follow the steps:
 ```
 make cleanworld
@@ -17,9 +13,12 @@ make installkernel
 shutdown now
 make installworld
 ```
+The implementation of the USB device passthrough mechanism is mainly located in bhyve directory:
+```
+cd freebsd-src/usr.sbin/bhyve/
+```
 When changing only the content of the usr.sbin/bhyve/ directory, you should only build this component:
 ```
-cd usr.sbin/bhyve/
 make clean
 make -j4
 make install
