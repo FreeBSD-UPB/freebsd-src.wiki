@@ -13,6 +13,12 @@ make installkernel
 shutdown now
 make installworld
 ```
+If you want to build only the world, without a clean up:
+```
+make buildworld -DNO_CLEAN -j4
+make installworld
+reboot
+```
 The implementation of the USB device passthrough mechanism is mainly located in bhyve directory:
 ```
 cd freebsd-src/usr.sbin/bhyve/
