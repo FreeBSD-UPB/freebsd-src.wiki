@@ -172,4 +172,4 @@ bhyvectl --vm=<vm_name> --destroy
       ```
       Then, you should be able to access the content of the USB device in the _/media/usb_ directory.
 
-> NOTE: The detaching mechanism of a USB device is not currently implemented. So, when powering off the guest machine, it is required to reboot the FreeBSD host in order to completely detach the USB device from the guest and to be able to reuse it again.
+> NOTE: The detaching mechanism of a USB device is not currently implemented. So, when powering off the guest machine, it is required to reboot the FreeBSD host in order to completely detach the USB device from the guest and to be able to use it again.
