@@ -74,3 +74,35 @@ On U-Boot, set some variables with the paths to the device tree and the loader f
     mountroot> ufs:/dev/mmcsd0s2
 
 The FreeBSD host started. You can run the **virtio_run.sh** script and start a guest.
+
+### Custom bootloader (bootrom)
+Clone the following repository on a Linux system and switch to the `bhyvearm64` branch: https://github.com/FreeBSD-UPB/u-boot
+
+Run the instructions:
+
+    gmake bhyve_arm64_defconfig
+    gmake CROSS_COMPILE=aarch64-none-elf- -j2
+
+These will generate the `u-boot.bin` file.
+
+Download an ISO image with the desired OS (FreeBSD or Linux). And clone the utils repository (`bhyvearm64-utils`), which has the `bootrom_run.sh` script. Copy these three files on the microSD card, in the `/root` path.
+
+At this point you can insert the microSD card, start the board and run the script. The virtual machine will start.
+
+### Update the custom bootloader
+
+* `arch/arm/dts/bhyve.dts` is the virtual machine's device tree. Each update on the hardware specs should be reflected in this file
+* `board/emulation/bhyve-arm/bhyve-arm.c` contains the memory mappings that the bootloader should be aware of. A new MMIO device should be also added here.
+
+### First setup
+
+* After you compile and copy the operating system on the microSD card, there is a directory called `files_bootrom`. Copy them on the card. These contain all the some networking scripts, ssh keys and all the required files in order to run `pkg` in install packages (such as GDB).
+* When the board starts, run the following instructions:
+
+    mount -uf /
+    pwd_mkdb -p /etc/master.passwd
+    pkg update
+    pkg upgrade -f
+    pkg install gdb
+
+* GDB will tell you that it is not able to find some libraries. Actually, these can be found in `/usr/local/lib/` and can be copied in `/lib/`. After that, your debugger will work.
