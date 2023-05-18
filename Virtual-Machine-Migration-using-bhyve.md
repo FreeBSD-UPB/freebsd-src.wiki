@@ -5,105 +5,76 @@
 root@host # git clone https://github.com/FreeBSD-UPB/freebsd-src
 root@host # cd freebsd
 ````
+
+**Note**: The project should be built and installed on both source and destination hosts. Alternatively, the project can be cloned on the shared storage (using NFS as described in the following step) then built and installed from there on each system. 
+
+
 ## Choose branch
-**NOTE:** Please choose the ```projects/bhyve_warm_migration``` branch for **warm migration**.
-
-**NOTE:** Please choose the ```projects/bhyve_live_migration``` branch for **live migration**.
-
-### For Warm Migration
-```
-root@host # git checkout projects/bhyve_warm_migration 
-```
-
-### For Live Migration
 ```
 root@host # git checkout projects/bhyve_live_migration 
 ```
 
-
 ## Build and install world
 ```
-root@host # make buildworld -DWITH_BHYVE_SNAPSHOT -j9
-root@host # make installworld -j9
+root@host # make world -DWITH_BHYVE_SNAPSHOT -j`sysctl -n hw.ncpu`
 root@host # reboot
 ```
 ## Build and install kernel
 ```
+# Make sure the BHYVE_SNAPSHOT option is present in the GENERIC file.
+root@host # egrep "^options\s+BHYVE_SNAPSHOT" sys/amd64/conf/GENERIC
+
+# Add it:
 root@host # echo "options BHYVE_SNAPSHOT" >> sys/amd64/conf/GENERIC
-root@host # make buildkernel -j9
-root@host # make installkernel -j9
+
+root@host # make kernel -j`sysctl -n hw.ncpu`
 root@host # reboot
 ```
-**Note**: The project should be build and installed on both source and destination hosts. Alternatively, the project can be cloned on the shared storage (set using NFS and described in the next step) and build & installed from there on each system. 
-
 # Setup - Shared Storage using NFS (Network File System)
-To work, the migration process needs that both (source and destination) hosts to share the same image. You can setup a shared storage using NFS following the steps described [here](https://www.freebsd.org/doc/handbook/network-nfs.html). You can setup one of the hosts to be server and the other one to be client.
+To work, the migration process needs both (source and destination) hosts to share the same disk image. You can set up a shared storage using NFS following the steps described [here](https://www.freebsd.org/doc/handbook/network-nfs.html). You can set up one of the hosts to be the server and the other one to be the client.
 
 # Setup - Create a FreeBSD virtual machine using bhyve
 
-To create a virtual machine using bhyve, you can use the tutorial from [here](https://www.freebsd.org/doc/handbook/virtualization-host-bhyve.html).
+To create a virtual machine using bhyve, you can follow the tutorial from [here](https://www.freebsd.org/doc/handbook/virtualization-host-bhyve.html).
 
-**NOTE**: It is important the ''guest.img'' created to be shared between the two host systems. 
+**NOTE**: It is mandatory for the created `guest.img` to be shared between the two host systems. 
 
-# Warm Migration Usage
+# Migration Usage
 ## Run the virtual machine on the source host
-Run the previous created virtual machine using bhyve.
+Run the previously created virtual machine using bhyve.
 ```
-## start the virtual machine
+# start the virtual machine
 root@source_host # bhyve -c 1 -m 1024M -H -A -P -s 0:0,hostbridge -s 1:0,lpc -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd -s 3:0,ahci,guest.img -l com1,stdio guest_vm 
 ....
 root@guest #
 ```
 
-## Start the virtual machine for (warm) migration on the destination host
+## Destination host migration process
 
-In order to warm migrate a virtual machine, it is necessarily to start an empty virtual machine on the destination system which will wait for connections from certain host on a certain port.
-To start the virtual machine for warm migration on the destination host, the `-R <hostname_or_IP>,[<PORT>]` option shall be added to the bhyve command. The default port is 24983 (from "bhyve").
+In order to migrate a virtual machine (be it warm or live), an empty virtual machine should be started on the destination. It will wait for a connection from the specified host on the specified port.
 
-```
-# start the virtual machine for warm migration
-# note the -R <hostname_or_IP>,[<PORT>] option
-root@destination_host # bhyve -c 1 -m 1024M -H -A -P -s 0:0,hostbridge -s 1:0,lpc -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd -s 3:0,ahci,guest.img -l com1,stdio -R source_host,24983 guest_vm_dst
-```
-
-## Start the warm migration process (from source host)
+To start the virtual machine for migration on the destination host, the `-R host[:port]` option should be added to the bhyve command. The default port is 24983 (from "bhyve").
 
 ```
-root@source_host # bhyvectl --migrate=destination_host,24983 --vm=guest_vm
+# start the virtual machine for migration
+# note the -R host[:port] option
+root@destination_host # bhyve -c 1 -m 1024M -H -A -P -s 0:0,hostbridge -s 1:0,lpc -s 3:0,ahci,guest.img -l com1,stdio -R source_host:24983 guest_vm_dst
 ```
 
-On the source host, the virtual machine will be closed(destroyed). On the destination host, after the warm migration process is completed, the access to the migrated virtual machine will be granted and a console will start:
-```
-root@guest #
-```
-# Live Migration Usage
-## Run the virtual machine on the source host
-Run the previous created virtual machine using bhyve.
-```
-## start the virtual machine with wired memory flag
-root@source_host # bhyve -c 1 -m 1024M -S -H -A -P -s 0:0,hostbridge -s 1:0,lpc -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd -s 3:0,ahci,guest.img -l com1,stdio guest_vm 
-....
-root@guest #
-```
+## Source host migration process
 
-## Start the virtual machine for (live) migration on the destination host
+To migrate a running virtual machine, run bhyvectl with either `--migrate=host[:port]` for warm migration or `--migrate-live=host[:port]` for live migration. The flags are mutually exclusive.
 
-In order to live migrate a virtual machine, it is necessarily to start an empty virtual machine on the destination system which will wait for connections from certain host on a certain port.
-To start the virtual machine for live migration on the destination host, the `-R <hostname_or_IP>,[<PORT>]` option shall be added to the bhyve command. The default port is 24983 (from "bhyve").
+### Warm migration
 
 ```
-# start the virtual machine for live migration
-# note the -R <hostname_or_IP>,[<PORT>] option
-root@destination_host # bhyve -c 1 -m 1024M -S -H -A -P -s 0:0,hostbridge -s 1:0,lpc -l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd -s 3:0,ahci,guest.img -l com1,stdio -R source_host,24983 guest_vm_dst
+root@source_host # bhyvectl --migrate=destination_host:24983 --vm=guest_vm
 ```
 
-## Start the live migration process (from source host)
+### Live migration
 
 ```
-root@source_host # bhyvectl --migrate-live=destination_host,24983 --vm=guest_vm
+root@source_host # bhyvectl --migrate-live=destination_host:24983 --vm=guest_vm
 ```
 
-On the source host, the virtual machine will be closed(destroyed). On the destination host, after the live migration process is completed, the access to the migrated virtual machine will be granted and a console will start (you will observe that the virtual machine is still accessible while the virtual machine still runs):
-```
-root@guest #
-```
+On the source host, the virtual machine will be closed and destroyed. On the destination host, after the migration process is completed, the virtual machine will resume execution from where it left off.
